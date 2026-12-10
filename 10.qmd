@@ -3,4 +3,13 @@ title: "10"
 format: revealjs
 ---
 
-Hier steht Text
+Das wird ein turbulenter Tag. 2 Knödels zu Hause und eigentlich musst du auch noch arbeiten.
+
+
+. . .
+
+**5 Minuten**
+
+. . .
+
+Den Kindern geht es besser, hoffentlich gibt es frische Blaulis für morgen, du musst nicht nach Bochum und Kuchen ist auch noch da. Könnte also schlimmer sein. Und abends nicht im Hotel sondern Abendessen zu Hause und ins eigene Bett. Kein *so* schlechter Tag.
