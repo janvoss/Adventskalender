@@ -3,4 +3,16 @@ title: "11"
 format: revealjs
 ---
 
-Hier steht Text
+Und noch so ein Tag...
+
+. . .
+
+**5 Minuten**
+
+. . .
+
+Ja, wird schon alles nicht so schlimm und mittags bin ich wieder da und...
+
+. . .
+
+... heute machen wir die **Torteletts**.
