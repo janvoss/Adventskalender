@@ -1,6 +1,91 @@
 ---
 title: "19"
-format: revealjs
+format: 
+  revealjs:
+      code-fold: true
 ---
 
-Hier steht Text
+```{r}
+#| echo: true
+#| message: false
+#| warning: false
+#| fig-cap: "Herzlichen Glückwunsch!"
+
+library(ggplot2)
+
+# 1. Kuchenschichten und Glasur
+layers <- data.frame(
+  xmin = c(1.5, 2.0, 2.0),
+  xmax = c(8.5, 8.0, 8.0),
+  ymin = c(0.8, 1.0, 2.8),
+  ymax = c(1.0, 3.0, 3.3),
+  fill = c("#D3D3D3", "#F4A460", "#FFB6C1") # Teller, Teig, Glasur
+)
+
+# 2. Streusel (Zufallspositionen auf der Glasur)
+set.seed(46) # ;-)
+sprinkles <- data.frame(
+  x = runif(35, 2.2, 7.8),
+  y = runif(35, 2.85, 3.25),
+  color = sample(c("#FF4500", "#1E90FF", "#32CD32", "#FFD700"), 35, replace = TRUE)
+)
+
+# 3. Kerzen (3 Stück)
+candles <- data.frame(
+  xmin = c(3.4, 4.9, 6.4),
+  xmax = c(3.6, 5.1, 6.6),
+  ymin = rep(3.3, 3),
+  ymax = rep(4.5, 3)
+)
+
+# 4. Flammen und Dochte
+flames <- data.frame(
+  x = c(3.5, 5.0, 6.5),
+  y_wick = rep(4.65, 3),
+  y_flame = rep(4.85, 3)
+)
+
+# Plot erstellen
+ggplot() +
+  # Teller, Kuchen und Glasur
+  geom_rect(data = layers, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax), 
+            fill = layers$fill, color = "#5C4033", linewidth = 0.6) +
+  # Wellenlinie für Glasur
+  geom_curve(aes(x = 2.0, y = 2.8, xend = 3.5, yend = 2.8), curvature = 0.4, color = "#FFB6C1", linewidth = 4) +
+  geom_curve(aes(x = 3.5, y = 2.8, xend = 5.0, yend = 2.8), curvature = 0.4, color = "#FFB6C1", linewidth = 4) +
+  geom_curve(aes(x = 5.0, y = 2.8, xend = 6.5, yend = 2.8), curvature = 0.4, color = "#FFB6C1", linewidth = 4) +
+  geom_curve(aes(x = 6.5, y = 2.8, xend = 8.0, yend = 2.8), curvature = 0.4, color = "#FFB6C1", linewidth = 4) +
+  # Bunte Streusel
+  geom_point(data = sprinkles, aes(x = x, y = y), color = sprinkles$color, size = 2.5) +
+  # Kerzenkörper
+  geom_rect(data = candles, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax), 
+            fill = "#87CEFA", color = "#4682B4") +
+  # Dochte
+  geom_segment(data = flames, aes(x = x, xend = x, y = 4.5, yend = y_wick), color = "black", linewidth = 0.8) +
+  # Äußere Flamme (Orange)
+  geom_point(data = flames, aes(x = x, y = y_flame), color = "#FF8C00", size = 6, shape = 18) +
+  # Innere Flamme (Gelb)
+  geom_point(data = flames, aes(x = x, y = y_flame - 0.03), color = "#FFFF00", size = 3, shape = 18) +
+  # Titel & Layout
+  labs(title = NULL, x = NULL, y = NULL) +
+  xlim(1, 9) + ylim(0.5, 5.8) +
+  theme_void() +
+  theme(
+    plot.title = element_text(hjust = 0.5, size = 20, face = "bold", color = "#D2691E", margin = margin(t = 15))
+  )
+
+```
+
+. . .
+
+Herzlichen Glückwunsch zum Geburtstag, liebe Laura!
+
+Doofer Tag. Aber toller Tag! 
+
+. . .
+
+Es gibt Geschenke. Ich backe dir einen Käsekuchen (ohne Boden).
+
+. . .
+
+Und dir geht es hoffenlich bald besser.
